@@ -8,11 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: astral-sh/setup-uv@8.1.0
+      - uses: astral-sh/setup-uv@v8.1.0
       - run: uv sync
       - run: uv run playwright install --with-deps chromium
       - run: uv run pytest
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled()}}
+        if: ${{ !cancelled() }}
         with:
           path: test-results/
