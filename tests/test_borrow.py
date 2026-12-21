@@ -7,7 +7,7 @@ def test_borrow(logged_in: Page) -> None:
     logged_in.get_by_role("row", name="ノートPC A").get_by_role("link").click()
     due = dt.date.today() + dt.timedelta(days=3)
     BorrowPage(logged_in).borrow(due, "会議で使う")
-    expect(logged_in.get_by_role("status")).to_have_text("ノートPC A を貸し出しました")
+    expect(logged_in.get_by_role("status")).to_have_text("ノートPC A の貸し出しを登録しました")
     expect(logged_in.get_by_role("row",name="ノートPC A")).to_contain_text("貸出中")
 
 
